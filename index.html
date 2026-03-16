@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <base href="https://cdn.jsdelivr.net/gh/gn-math/gn-math.github.io@main/">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Josue's Arcade</title>
+    <meta name="description" content="Play unblocked games instantly • Josue's Arcade">
+
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5521219086088837" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/gh/gn-math/gn-math.github.io@main/gnmath.js"></script>
+
+    <style>
+        :root {
+            --primary: #00ff9d;
+            --accent: #ff00aa;
+            --bg: #0a0a0f;
+            --surface: #111118;
+            --surface2: #1a1a24;
+            --text: #f0f0ff;
+            --text-muted: #b0b0d0;
+            --border: rgba(0, 255, 157, 0.12);
+            --glow-primary: 0 0 30px rgba(0, 255, 157, 0.5);
+            --glow-accent: 0 0 30px rgba(255, 0, 170, 0.5);
+            --radius: 20px;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 50% 20%, rgba(0, 255, 157, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(255, 0, 170, 0.06) 0%, transparent 50%);
+        }
+
+        header {
+            background: rgba(17, 17, 24, 0.96);
+            backdrop-filter: blur(24px);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 1.2rem 0;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        .header-content {
+            max-width: 1480px;
+            margin: 0 auto;
+            padding: 0 2.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+        }
+
+        .logo {
+            font-size: 2.6rem;
+            font-weight: 900;
+            letter-spacing: -3px;
+            background: linear-gradient(90deg, #00ff9d, #ff00aa, #00ff9d);
+            background-size: 200% 100%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: logoGlow 6s linear infinite;
+            cursor: pointer;
+            text-shadow: var(--glow-primary);
+        }
+
+        @keyframes logoGlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .search-container {
+            flex: 1;
+            max-width: 560px;
+            display: flex;
+            gap: 14px;
+        }
+
+        #searchBar {
+            flex: 1;
+            padding: 16px 24px;
+            border: none;
+            border-radius: 9999px;
+            background: var(--surface2);
+            color: white;
+            font-size: 1.1rem;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+            transition: all 0.4s ease;
+        }
+
+        #searchBar:focus {
+            outline: none;
+            box-shadow: var(--glow-primary), 0 0 0 4px rgba(0, 255, 157, 0.2);
+            transform: translateY(-2px);
+        }
+
+        #sortOptions {
+            padding: 16px 24px;
+            border: none;
+            border-radius: 9999px;
+            background: var(--surface2);
+            color: var(--text-muted);
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+        }
+
+        .header-buttons button {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 9999px;
+            font-weight: 700;
+            font-size: 1.05rem;
+            cursor: pointer;
+            background: linear-gradient(135deg, var(--primary), #00cc7a);
+            color: #000;
+            box-shadow: var(--glow-primary);
+            transition: all 0.3s ease;
+        }
+
+        .header-buttons button:hover {
+            transform: translateY(-4px) scale(1.05);
+            box-shadow: 0 0 40px rgba(0, 255, 157, 0.7);
+        }
+
+        main {
+            max-width: 1480px;
+            margin: 3rem auto;
+            padding: 0 2.5rem;
+        }
+
+        .section-title {
+            font-size: 2.1rem;
+            font-weight: 900;
+            margin-bottom: 1.8rem;
+            background: linear-gradient(90deg, #00ff9d, #ff00aa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        #featuredZones, #container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 28px;
+        }
+
+        .zone-item {
+            background: var(--surface);
+            border-radius: var(--radius);
+            overflow: hidden;
+            border: 1px solid var(--border);
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .zone-item:hover {
+            transform: translateY(-16px) scale(1.06);
+            box-shadow: var(--glow-primary);
+            border-color: var(--primary);
+        }
+
+        .zone-item img {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .zone-item:hover img {
+            transform: scale(1.12);
+        }
+
+        /* Shimmer effect */
+        .zone-item::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 40%;
+            height: 300%;
+            background: linear-gradient(
+                120deg,
+                transparent,
+                rgba(255,255,255,0.25),
+                transparent
+            );
+            transform: skewX(-25deg);
+            transition: all 0.7s;
+            opacity: 0;
+            z-index: 2;
+        }
+
+        .zone-item:hover::before {
+            opacity: 1;
+            left: 120%;
+            transition: left 0.8s ease;
+        }
+
+        .zone-info {
+            padding: 18px;
+            text-align: center;
+            background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+        }
+
+        .zone-info h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text);
+            text-shadow: 0 2px 10px rgba(0,0,0,0.6);
+        }
+
+        /* Zone Viewer */
+        #zoneViewer {
+            position: fixed;
+            inset: 0;
+            background: #0a0a0f;
+            z-index: 9999;
+            display: none;
+            flex-direction: column;
+        }
+
+        .zone-header {
+            background: linear-gradient(135deg, #111118, #1f1f2b);
+            padding: 1.2rem 2.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border);
+        }
+
+        #zoneName {
+            font-size: 1.85rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .zone-controls button {
+            padding: 12px 24px;
+            margin-left: 12px;
+            border: none;
+            border-radius: 9999px;
+            background: var(--surface2);
+            color: white;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .zone-controls button:hover {
+            background: var(--primary);
+            color: #000;
+            transform: translateY(-3px);
+        }
+
+        #zoneFrame { flex: 1; border: none; }
+
+        /* Popup */
+        #popupOverlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(10, 10, 15, 0.92);
+            backdrop-filter: blur(16px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+        }
+
+        .popup {
+            background: var(--surface);
+            border-radius: 24px;
+            width: 100%;
+            max-width: 500px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            box-shadow: 0 30px 70px -10px rgba(0, 255, 157, 0.3);
+        }
+
+        .popup-header {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: #000;
+            padding: 1.4rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 800;
+            font-size: 1.3rem;
+        }
+
+        #popupClose {
+            background: none;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        footer {
+            text-align: center;
+            padding: 3rem 2rem 2rem;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border);
+        }
+
+        .footer-links a {
+            color: var(--primary);
+            margin: 0 16px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover { color: var(--accent); }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-content">
+            <div class="logo" onclick="window.location.reload()">JOSUE'S ARCADE</div>
+            
+            <div class="search-container">
+                <input type="text" id="searchBar" placeholder="Search any game..." oninput="filterZones()">
+                <select id="sortOptions" onchange="sortZones()">
+                    <option value="name">Name A-Z</option>
+                    <option value="id">Newest First</option>
+                    <option value="popular">Most Popular</option>
+                </select>
+            </div>
+
+            <div class="header-buttons">
+                <button onclick="settings()">⚙️ Settings</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <h2 class="section-title">⭐ Featured Games</h2>
+        <div id="featuredZones"></div>
+
+        <br><br><br>
+        <h2 class="section-title">🎮 All Games</h2>
+        <div id="container">Loading amazing games...</div>
+    </main>
+
+    <!-- Zone Viewer -->
+    <div id="zoneViewer">
+        <div class="zone-header">
+            <h2 id="zoneName">Loading...</h2>
+            <div class="zone-controls">
+                <button onclick="fullscreenZone()">⛶ Fullscreen</button>
+                <button onclick="aboutBlank()">📄 New Tab</button>
+                <button onclick="downloadZone()">⬇️ Download</button>
+                <button onclick="closeZone()">✕ Close</button>
+            </div>
+        </div>
+        <iframe id="zoneFrame"></iframe>
+    </div>
+
+    <!-- Popup -->
+    <div id="popupOverlay">
+        <div class="popup">
+            <div class="popup-header">
+                <span id="popupTitle">Menu</span>
+                <button id="popupClose" onclick="closePopup()">×</button>
+            </div>
+            <div id="popupBody" style="padding: 2rem;"></div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-links">
+            <a href="#" onclick="loadDMCA(); return false;">DMCA</a>
+            <a href="#" onclick="showContact(); return false;">Contact</a>
+            <a href="#" onclick="loadPrivacy(); return false;">Privacy</a>
+            <a href="javascript:saveData()">Export Data</a>
+            <a href="#" onclick="document.getElementById('importData').click(); return false;">Import Data</a>
+            <input type="file" id="importData" style="display:none;" onchange="loadData(event)">
+        </div>
+        <p style="margin-top: 1.5rem; opacity: 0.5;">© Josue's Arcade • Built for gamers, by gamers</p>
+    </footer>
+
+    <script>
+        // ====================== YOUR GAME LOADING CODE (unchanged from last version) ======================
+        const container = document.getElementById('container');
+        const zoneViewer = document.getElementById('zoneViewer');
+        let zoneFrame = document.getElementById('zoneFrame');
+        const searchBar = document.getElementById('searchBar');
+        const sortOptions = document.getElementById('sortOptions');
+
+        const zonesurls = [
+            "https://cdn.jsdelivr.net/gh/gn-math/assets@main/zones.json",
+            "https://cdn.jsdelivr.net/gh/gn-math/assets@latest/zones.json",
+            "https://raw.githubusercontent.com/gn-math/assets/main/zones.json"
+        ];
+
+        const coverURL = "https://cdn.jsdelivr.net/gh/gn-math/covers@main";
+        const htmlURL = "https://cdn.jsdelivr.net/gh/gn-math/html@main";
+
+        let zones = [];
+        let popularityData = {};
+        const featuredContainer = document.getElementById('featuredZones');
+
+        async function listZones() {
+            try {
+                container.innerHTML = "Loading games...";
+                for (let url of zonesurls) {
+                    try {
+                        const res = await fetch(url + "?t=" + Date.now());
+                        if (res.ok) {
+                            zones = await res.json();
+                            zones[0].featured = true;
+                            console.log("Games loaded from:", url);
+                            break;
+                        }
+                    } catch(e) {}
+                }
+                if (!zones.length) throw new Error("No data");
+
+                await fetchPopularity();
+                sortZones();
+            } catch (e) {
+                container.innerHTML = `<p style="color:#ff6666; text-align:center; padding:3rem;">Failed to load games. Please refresh.</p>`;
+            }
+        }
+
+        async function fetchPopularity() {
+            try {
+                const r = await fetch("https://data.jsdelivr.com/v1/stats/packages/gh/gn-math/html@main/files?period=year");
+                const data = await r.json();
+                data.forEach(f => {
+                    const m = f.name.match(/\/(\d+)\.html$/);
+                    if (m) popularityData[parseInt(m[1])] = f.hits.total;
+                });
+            } catch(e){}
+        }
+
+        function sortZones() {
+            const sort = sortOptions.value;
+            if (sort === 'name') zones.sort((a,b)=>a.name.localeCompare(b.name));
+            else if (sort === 'id') zones.sort((a,b)=>a.id - b.id);
+            else if (sort === 'popular') zones.sort((a,b)=>(popularityData[b.id]||0) - (popularityData[a.id]||0));
+
+            zones.sort((a,b) => (a.featured ? -1 : b.featured ? 1 : 0));
+
+            displayFeaturedZones(zones.filter(z => z.featured));
+            displayZones(zones);
+        }
+
+        function displayFeaturedZones(list) {
+            featuredContainer.innerHTML = "";
+            list.forEach(z => createCard(z, featuredContainer));
+        }
+
+        function displayZones(list) {
+            container.innerHTML = "";
+            list.forEach(z => createCard(z, container));
+        }
+
+        function createCard(file, parent) {
+            const div = document.createElement("div");
+            div.className = "zone-item";
+            div.onclick = () => openZone(file);
+
+            div.innerHTML = `
+                <img src="${file.cover.replace("{COVER_URL}", coverURL).replace("{HTML_URL}", htmlURL)}" 
+                     alt="${file.name}" loading="lazy">
+                <div class="zone-info">
+                    <h3>${file.name}</h3>
+                </div>
+            `;
+            parent.appendChild(div);
+        }
+
+        function filterZones() {
+            const q = searchBar.value.toLowerCase().trim();
+            displayZones(zones.filter(z => z.name.toLowerCase().includes(q)));
+        }
+
+        function openZone(file) {
+            if (file.url && file.url.startsWith("http")) {
+                window.open(file.url, "_blank"); return;
+            }
+            const url = (file.url || "").replace("{COVER_URL}", coverURL).replace("{HTML_URL}", htmlURL);
+            fetch(url + "?t=" + Date.now())
+                .then(r => r.text())
+                .then(html => {
+                    zoneFrame.srcdoc = html;
+                    document.getElementById('zoneName').textContent = file.name;
+                    zoneViewer.style.display = "flex";
+                })
+                .catch(() => alert("Failed to load this game."));
+        }
+
+        function closeZone() {
+            zoneViewer.style.display = "none";
+        }
+
+        function fullscreenZone() {
+            if (zoneFrame.requestFullscreen) zoneFrame.requestFullscreen();
+        }
+
+        function aboutBlank() { alert("About:Blank feature coming soon!"); }
+        function downloadZone() { alert("Download feature coming soon!"); }
+
+        function settings() {
+            document.getElementById('popupTitle').textContent = "Settings";
+            document.getElementById('popupBody').innerHTML = `
+                <p style="text-align:center; color:#aaa; margin:20px 0;">More beautiful features coming soon ✨</p>
+                <button onclick="closePopup()" style="width:100%; padding:16px; background:var(--primary); color:black; border:none; border-radius:12px; font-weight:bold;">Close</button>
+            `;
+            document.getElementById('popupOverlay').style.display = "flex";
+        }
+
+        function closePopup() {
+            document.getElementById('popupOverlay').style.display = "none";
+        }
+
+        function showContact() { alert("Discord: https://discord.gg/NAFw4ykZ7n\nEmail: gn.math.business@gmail.com"); }
+        function loadPrivacy() { alert("Privacy Policy coming soon"); }
+        function loadDMCA() { alert("DMCA: Join Discord or email gn.math.business@gmail.com"); }
+
+        // Start loading
+        listZones();
+    </script>
+</body>
+</html>
